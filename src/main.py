@@ -19,6 +19,7 @@ OP_POW = "pow"
 MIN_ARGS = 2
 START_STRIP = 1
 END_STRIP = -1
+SINGLE_CHILD = 1
 
 with open("src/grammar.lark", "r", encoding="utf-8") as f:
     grammar = f.read()
@@ -46,13 +47,13 @@ class ConfigTransformer(Transformer):
         """Возвращает имя переменной как строку."""
         return str(token)
 
-    def _extract(self, item):
+    def _extract(self, node):
         """Извлекает значение из узла Tree, если это необходимо."""
-        if isinstance(item, str) and item in self.env:
-            return self.env[item]
-        if hasattr(item, 'children') and len(item.children) == 1:
-            return self._extract(item.children[0])
-        return item
+        if isinstance(node, str) and node in self.env:
+            return self.env[node]
+        if hasattr(node, 'children') and len(node.children) == SINGLE_CHILD:
+            return self._extract(node.children[0])
+        return node
 
     def array(self, items):
         """Создает список из значений."""
