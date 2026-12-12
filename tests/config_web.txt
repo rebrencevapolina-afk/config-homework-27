@@ -1,0 +1,4 @@
+(define port 8080);
+(define host "localhost");
+(define max_conn ?{+ 100 50});
+array(port, host, max_conn, ?{* 2 2})

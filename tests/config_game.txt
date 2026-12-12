@@ -1,0 +1,4 @@
+(define hp 100);
+(define damage 25);
+(define crit_mult ?{pow 2 3});
+array(hp, damage, crit_mult, ?{- 100 25})

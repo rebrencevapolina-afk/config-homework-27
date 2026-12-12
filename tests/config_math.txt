@@ -1,0 +1,4 @@
+(define a 10);
+(define b 5);
+(define c ?{* a b});
+array(?{+ 10 20}, ?{- 10 3}, ?{pow 2 4}, c)

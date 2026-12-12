@@ -1,0 +1,24 @@
+start: statement*
+statement: define_stmt | array_stmt | expr_stmt
+
+define_stmt: "(" "define" NAME value ")" ";"
+array_stmt: array ";"?
+expr_stmt: expr ";"
+
+value: NUMBER | STRING | array | NAME | expr
+
+array: "array" "(" (value ("," value)*)? ")"
+expr: "?{" operation "}"
+
+operation: add_op | sub_op | mul_op | pow_op
+add_op: "+" value value
+sub_op: "-" value value
+mul_op: "*" value value
+pow_op: "pow" value value
+
+NAME: /[_a-zA-Z]+/
+NUMBER: /[+-]?\d+/
+STRING: /"[^"]*"/
+
+%import common.WS
+%ignore WS
